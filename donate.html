@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تبرع بأدويتك الزائدة وأنقذ حياة محتاجين - منصة دوائي">
+    <meta name="keywords" content="تبرع بدواء, تبرع بأدوية, منصة خيرية, مصر">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="تبرع بدواء - دوائي">
+    <meta property="og:description" content="تبرع بأدويتك الزائدة وأنقذ حياة محتاجين">
+    <title>تبرع بدواء - دوائي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/icons.icon" type="image/x-icon">
+
+    <!-- font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- main two start -->
+
+<!-- navbar start -->
+<section class="heroo">
+<header class="navbar">
+    <div class="logo">
+        <span class="heart">♡</span>
+        <span>دواء الخير</span>
+    </div>
+
+    <!-- Hamburger Icon -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+
+    <ul class="nav-links">
+        <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+        <li><a href="about.html" class="nav-item">من نحن</a></li>
+        <li><a href="donate.html" class="nav-item">تبرع بدواء</a></li>
+        <li><a href="request.html" class="nav-item">اطلب دواء</a></li>
+        <li><a href="contact.html" class="nav-item">تواصل معنا</a></li>
+    </ul>
+
+    <a href="login.html" class="login-btn">تسجيل الدخول</a>
+<button class="logout-btn" id="logoutBtn" onclick="logout()" style="display:none;" title="تسجيل الخروج"><i class="fas fa-sign-out-alt"></i></button>
+</header>
+<!-- navbar end -->
+
+<!-- hero start -->
+<section class="heroo">
+    <div class="overlay"></div>
+
+    <div class="heroo-content">
+        <span class="badge">تبرع بدواء</span>
+        <h1>ساهم في إنقاذ حياة</h1>
+        <p>
+            تبرعك بالأدوية الزائدة عندك يمكن أن يساعد محتاج في أمس الحاجة إليها
+        </p>
+    </div>
+</section>
+<!-- hero end -->
+
+<!-- form start -->
+
+<div class="containers">
+    <div class="stepper-container">
+        <div class="step active" id="step-head-1">
+            <i class="fas fa-capsules"></i>
+            <span>معلومات الدواء</span>
+        </div>
+        <div class="step" id="step-head-2">
+            <i class="far fa-file-alt"></i>
+            <span>تفاصيل إضافية</span>
+        </div>
+        <div class="step" id="step-head-3">
+            <i class="far fa-check-circle"></i>
+            <span>تأكيد التبرع</span>
+        </div>
+    </div>
+
+    <div class="form-card active" id="step-1">
+        <div class="input-group">
+            <label>اسم الدواء</label>
+            <input id="donateMedicineInput" type="text" placeholder="اكتب ثم اختر من القائمة" autocomplete="off">
+            <div id="donateMedicineHelp" style="margin-top:8px; color:#718096; font-size:13px;">ممنوع كتابة أي اسم غير موجود — اختَر من الاقتراحات.</div>
+        </div>
+
+        
+        <div class="row">
+            <div class="input-group">
+                <label>الكمية</label>
+                <input type="number" placeholder="عدد العبوات">
+            </div>
+            <div class="input-group">
+                <label>تاريخ الصلاحية</label>
+                <input type="date" min="2027-01-01">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>نوع الدواء</label>
+            <select>
+                <option value="">اختر النوع</option>
+                <option>أقراص</option>
+                <option>شراب</option>
+                <option>حقن</option>
+                <option>كريم/مرهم</option>
+                <option>قطرات</option>
+                <option>لبوس</option>
+                <option>أخرى</option>
+            </select>
+        </div>
+
+        <div class="footer-btns">
+            <button class="btn next" onclick="nextStep(2)">التالي <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </div>
+
+    <div class="form-card" id="step-2">
+        <div class="input-group">
+            <label>موقعك</label>
+            <select>
+                <option>اختر المحافظة</option>
+                <option>القاهرة</option>
+                <option>الجيزة</option>
+                <option>الإسكندرية</option>
+                <option>الغربية</option>
+                <option>الدقهلية</option>
+                <option>الشرقية</option>
+                <option>البحيرة</option>
+                <option>القليوبية</option>
+                <option>بورسعيد</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>ملحوظات إضافية</label>
+            <textarea rows="4" placeholder="أي معلومات إضافية عن الدواء..."></textarea>
+        </div>
+
+        <div class="upload-box"  id="uploadBox">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <i class="fas fa-upload"></i>
+            <p class="upload-title">صورة الدواء (اختياري)</p>
+            <p class="upload-text">اضغط لرفع صورة أو اسحبها هنا</p>
+        </div>
+
+        <img id="previewImage" style="display:none; max-width:100%; margin-top:10px; border-radius:10px;">
+
+        <div class="footer-btns">
+            <button class="btn prev" onclick="prevStep(1)">السابق</button>
+            <button class="btn next" onclick="nextStep(3)">التالي <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </div>
+
+    <div class="form-card text-center" id="step-3">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>تأكيد التبرع</h2>
+        <p>شكراً لك! سيتم مراجعة تبرعك والتواصل معك قريباً</p>
+        <div class="alert-box" style="border-right-color:#48bb78; background:#f2fff8; color:#1f6f4a;">
+            <div style="font-weight:800; margin-bottom:6px;">✅ تم قبول طلب التبرع</div>
+            <div id="donateAcceptanceText">جارٍ التأكيد...</div>
+        </div>
+
+
+        <div class="footer-btns">
+            <button class="btn prev" onclick="prevStep(2)">السابق</button>
+            <button class="btn next" id="submitDonate" onclick="submitForm()">إرسال التبرع <i class="fas fa-arrow-left"></i></button>
+        </div>
+
+        </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div style="margin-top:14px; font-weight:900; color:#2d5a4c; text-align:center; background:#f2fff8; border:1px solid #48bb78; padding:12px 14px; border-radius:14px; display:block;" id="redirectToTabsHint">
+    <i class="fas fa-arrow-left" style="color:#48bb78; margin-left:8px;"></i>
+    تم! هتلاقِي تبرعك في <b>تاب أدويتي المقبولة</b>.
+    <div style="margin-top:10px;">
+        <button type="button" class="btn" style="background:#1fb58a;color:#fff;border:none;padding:10px 18px;border-radius:14px;cursor:pointer;" onclick="redirectToDonationTabs()">
+            اوديت التبرع ✅
+        </button>
+    </div>
+</div>
+
+<!-- form end -->
+
+
+
+<!-- footer start -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+    <!-- Right Column -->
+    <div class="footer-brand">
+    <div class="brand-head">
+        <span class="brand-icon">❤</span>
+        <h3>دواء الخير</h3>
+        <h4>منصة التبرعات الدوائية</h4>
+    </div>
+    <p>
+        منصة خيرية غير ربحية تسعى لتوفير الأدوية لمن يحتاجها،
+        معًا نصنع الفرق ونساهم في بناء مجتمع صحي.
+    </p>
+
+    <div class="social-links">
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    </div>
+
+    <!-- Center Column -->
+        <div class="footer-links">
+            <h4>روابط سريعة</h4>
+        <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">من نحن</a></li>
+                <li><a href="#">تبرع الآن</a></li>
+                <li><a href="#">اطلب الدواء</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+            </ul>
+        </div>
+
+    <!-- Left Column -->
+        <div class="footer-contact">
+            <h4>تواصل معنا</h4>
+
+        <div class="contact-item">
+            <span><i class="fa-solid fa-phone"></i></span>
+            <p>+20 100 123 4567</p>
+        </div>
+
+        <div class="contact-item">
+            <span><i class="fa-regular fa-envelope"></i></span>
+            <p>info@dawaa-alkhayr.org</p>
+        </div>
+
+        <div class="contact-item">
+            <span><i class="fa-solid fa-map-pin"></i></span>
+            <p>القاهره, مصر</p>
+        </div>
+    </div>
+
+    </div>
+
+    <div class="footer-bottom">
+            <p>© 2025 دواء الخير. جميع الحقوق محفوظة.</p>
+        <div class="footer-policy">
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">الشروط والأحكام</a>
+        </div>
+    </div>
+</footer>
+<!-- footer end -->
+
+
+
+<script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      // Donate page - medicine autocomplete + strict selection
+      (function(){
+        const EXTRA = [
+          'باراسيتامول','بروفين','ايبوبروفين','ديكلوفيناك','بانادول','سيتريزين','فيوسيدين','فيوسكورت','سالبوتامول',
+          'بريفيكس','مالوكس','بيتـا بلوكر','الأنسولين','ريباغلينيد','فيتامين د','فيتامينات ب المركب',
+          'سيتريزين - Cetirizine','فيوسيدين (Fucidin)','مالوكس','سالبوتامول - Salbutamol','بانادول - Panadol','ديكلوفيناك'
+        ];
+
+        function normalizeArabic(str){
+          return (str || '')
+            .toString().trim()
+            .replace(/إ/g,'ا')
+            .replace(/أ/g,'ا')
+            .replace(/آ/g,'ا')
+            .replace(/ى/g,'ي')
+            .replace(/ؤ/g,'و')
+            .replace(/ئ/g,'ي')
+            .toLowerCase();
+        }
+
+        const input = document.getElementById('donateMedicineInput');
+        if(!input) return;
+
+        const parent = input.closest('.input-group');
+        const clearHelp = () => {
+          const help = document.getElementById('donateMedicineHelp');
+          if(help) help.style.color = '#718096';
+        };
+
+        const help = document.getElementById('donateMedicineHelp');
+        const suggestionsWrap = document.createElement('div');
+        suggestionsWrap.id = 'donateSuggestions';
+        suggestionsWrap.style.position = 'relative';
+        suggestionsWrap.style.width = '100%';
+        suggestionsWrap.innerHTML = '<div style="display:none; position:absolute; top:46px; right:0; left:0; background:#fff; border:1px solid #e6eeeb; border-radius:14px; box-shadow:0 10px 25px rgba(0,0,0,.06); max-height:240px; overflow:auto; z-index:60;" id="donateSuggestionsInner"></div>';
+        parent.appendChild(suggestionsWrap);
+
+        const inner = document.getElementById('donateSuggestionsInner');
+
+        function setVisible(v){
+          inner.style.display = v ? 'block' : 'none';
+        }
+
+        function getLocalMedicines(){
+          const arr=[];
+          try{
+            const list = JSON.parse(localStorage.getItem('mockDonations') || '[]');
+            list.forEach(d => {
+              const n = (d?.medicineName || d?.medicine || '').toString().trim();
+              if(n) arr.push(n);
+            });
+          }catch(e){}
+          return arr;
+        }
+
+        const ALL = Array.from(new Set([...getLocalMedicines(), ...EXTRA]));
+        // sort nicer
+        ALL.sort((a,b)=>normalizeArabic(a).localeCompare(normalizeArabic(b),'ar'));
+
+        function renderSuggestions(list){
+          if(!list || list.length===0){
+            inner.innerHTML = '<div style="padding:10px;color:#6c8f88;font-weight:700;">لا توجد اقتراحات</div>';
+            return;
+          }
+          inner.innerHTML = list.map(name => `
+            <div
+              style="padding:10px 12px; cursor:pointer; display:flex; align-items:center; gap:10px; border-radius:10px;"
+              class="donate-suggestion-item"
+              data-value="${String(name).replace(/"/g,'"')}"
+              onmouseover="this.style.background='#f1f6f4'"
+              onmouseout="this.style.background='transparent'"
+            >
+              <span style="font-weight:800;color:#0e3a36;">${name}</span>
+            </div>
+          `).join('');
+        }
+
+        // strict mode flags
+        input.dataset.selectedValue = '';
+
+
+        input.addEventListener('input', ()=>{
+          const val = input.value.trim();
+          clearHelp();
+          input.dataset.selectedValue = '';
+          if(!val){
+            setVisible(false);
+            return;
+          }
+          const nVal = normalizeArabic(val);
+          const filtered = ALL.filter(s => normalizeArabic(s).includes(nVal)).slice(0,8);
+          renderSuggestions(filtered);
+          setVisible(true);
+        });
+
+        inner.addEventListener('click', (e)=>{
+          const item = e.target.closest('.donate-suggestion-item');
+          if(!item) return;
+          const val = item.dataset.value || '';
+          input.value = val;
+          input.dataset.selectedValue = val;
+          setVisible(false);
+          if(help){ help.style.color = '#48bb78'; help.textContent = 'اختيار صحيح ✅'; }
+        });
+
+        document.addEventListener('click', (e)=>{
+          if(!suggestionsWrap.contains(e.target)) setVisible(false);
+        });
+
+        // block next-step if selection not valid
+        const setError = (msg)=>{
+          if(help){ help.style.color = '#f44336'; help.textContent = msg; }
+        };
+
+        // intercept nextStep(2) for stepper: منع الانتقال إلا بعد اختيار اسم الدواء
+        const step1NextBtn = document.querySelector('#step-1 .btn.next');
+        if(step1NextBtn){
+          window.nextStep = window.nextStep || function(step){};
+
+          const originalNextStep = window.nextStep;
+          window.nextStep = function(step){
+            if(step === 2){
+              const selected = input.dataset.selectedValue || '';
+              if(!selected){
+                input.focus();
+                setError('لازم تختار اسم الدواء من القائمة فقط');
+                return;
+              }
+
+              // Quantity + expiry date + type must be filled
+              const step1Card = document.getElementById('step-1');
+              const qtyInput = step1Card?.querySelector('input[type="number"]');
+              const expiryInput = step1Card?.querySelector('input[type="date"]');
+              const typeSelect = step1Card?.querySelector('select');
+
+              const qty = qtyInput?.value?.toString()?.trim();
+              const expiry = expiryInput?.value?.toString()?.trim();
+              const typeVal = typeSelect?.value?.toString()?.trim();
+
+              if(!qty){
+                qtyInput?.focus();
+                setError('لازم تكتب الكمية');
+                return;
+              }
+              if(!expiry){
+                expiryInput?.focus();
+                setError('لازم تكتب تاريخ الصلاحية');
+                return;
+              }
+              if(!typeVal){
+                typeSelect?.focus();
+                setError('لازم تختار نوع الدواء');
+                return;
+              }
+            }
+
+            // STEP 2 -> STEP 3 validation (تفاصيل الدواء)
+            if(step === 3){
+              const step2Card = document.getElementById('step-2');
+              const locationSelect = step2Card?.querySelectorAll('select')[0];
+              const notesTextarea = step2Card?.querySelector('textarea');
+
+              const locationVal = locationSelect?.value?.toString()?.trim();
+              const notesVal = notesTextarea?.value?.toString()?.trim();
+
+              if(!locationVal || locationVal.includes('اختر')){
+                locationSelect?.focus();
+                setError('لازم تختار موقعك/المحافظة');
+                return;
+              }
+              if(!notesVal){
+                notesTextarea?.focus();
+                setError('لازم تكتب ملحوظات إضافية');
+                return;
+              }
+            }
+
+            return originalNextStep(step);
+          };
+
+          // احتياط
+          step1NextBtn.addEventListener('click', function(e){
+            const selected = input.dataset.selectedValue || '';
+            if(!selected) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }, true);
+        }
+
+
+      })();
+
+    </script>
+</body>
+</html>
+

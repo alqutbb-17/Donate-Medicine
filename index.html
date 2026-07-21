@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="دوائي - منصة التبرعات الدوائية الأولى في مصر. تبرع بأدويتك الزائدة وأنقذ حياة محتاجين">
+    <meta name="keywords" content="تبرع بدواء, أدوية, جمعيات خيرية, مصر, دوائي, صحة">
+    <meta name="author" content="دوائي">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="دوائي - منصة التبرعات الدوائية">
+    <meta property="og:description" content="تبرع بأدويتك الزائدة وأنقذ حياة محتاجين">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="دوائي - منصة التبرعات الدوائية">
+    
+    <title>دوائي - منصة التبرعات الدوائية الأولى</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/icons.icon" type="image/x-icon">
+
+    <!-- font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- main one -->
+<section class="hero">
+<!-- navbar start -->
+<header class="navbar">
+    <div class="logo">
+        <span class="heart">♡</span>
+        <span>دواء الخير</span>
+    </div>
+
+    <!-- Hamburger Icon -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+        <li><a href="about.html" class="nav-item">من نحن</a></li>
+        <li><a href="donate.html" class="nav-item">تبرع بدواء</a></li>
+        <li><a href="request.html" class="nav-item">اطلب دواء</a></li>
+        <li><a href="contact.html" class="nav-item">تواصل معنا</a></li>
+    </ul>
+    
+    <a href="login.html" class="login-btn">تسجيل الدخول</a>
+<button class="logout-btn" id="logoutBtn" onclick="logout()" style="display:none;" title="تسجيل الخروج"><i class="fas fa-sign-out-alt"></i></button>
+</header>
+<!-- navbar end -->
+
+<!-- hero start -->
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ✨ منصة التبرعات الدوائية الأولى
+        </div>
+
+        <div class="icon-box">
+            ♡
+        </div>
+
+        <h1>
+            تبرع بدوائك<br>
+            <span>أنقذ حياة</span>
+        </h1>
+
+        <p>
+            منصة إلكترونية تربط بين المتبرعين بالأدوية والمحتاجين إليها،
+            ساهم في إنقاذ حياة من خلال التبرع بأدويتك الزائدة.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="request.html" class="btn primary">اطلب دواء</a>
+            <a href="donate.html" class="btn secondary">تبرع الآن</a>
+        </div>
+
+        <div class="statsone">
+            <div class="statone">
+                <h3>+120</h3>
+                <span>دواء متاح</span>
+            </div>
+            <div class="statone">
+                <h3>+850</h3>
+                <span>متبرع</span>
+            </div>
+            <div class="statone">
+                <h3>+350</h3>
+                <span>مستفيد</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- hero end -->
+
+<!-- features start -->
+<section class="features">
+
+    <span class="badge">لماذا دوائي؟</span>
+    <h2 class="title">مميزات تجعلنا مختلفين</h2>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="icon">👥</div>
+            <h3>مجتمع متكاتف</h3>
+            <p>آلاف المتبرعين والمستفيدين</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">⏱</div>
+            <h3>سريع وفعال</h3>
+            <p>وصول الدواء للمحتاج في أسرع وقت</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🛡</div>
+            <h3>آمن وموثوق</h3>
+            <p>نتحقق من جودة وسلامة كل دواء</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">❤️</div>
+            <h3>تبرع بسهولة</h3>
+            <p>أضف أدويتك الزائدة بخطوات بسيطة</p>
+        </div>
+
+    </div>
+</section>
+<!-- features end -->
+
+<!-- products start -->
+<section class="products">
+
+    <span class="badge">الأدوية المتاحة</span>
+    <h2 class="title">أدوية بانتظار من يحتاجها</h2>
+    <p class="subtitle">تصفح الأدوية المتبرع بها واختر ما تحتاجه</p>
+
+<div class="products-grid">
+
+    <!-- 1 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag green">مكملات</span>
+            <img src="images/medicine-3.jpg" alt="">
+        </div>
+        <div class="content">
+            <h3>فيتامينات ومكملات</h3>
+            <div class="info">
+                <span>📍 المنصورة</span>
+            <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2026/12</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag teal">إسعافات</span>
+            <img src="images/medicine-2.jpg" alt="">
+        </div>
+        <div class="content">
+            <h3>مستلزمات إسعافات أولية</h3>
+            <div class="info">
+                <span>📍 الإسكندرية</span>
+            <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/03</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag orange">عام</span>
+            <img src="images/medicine-1.jpg" alt="">
+        </div>
+        <div class="content">
+            <h3>أدوية متنوعة</h3>
+            <div class="info">
+                <span>📍 القاهرة</span>
+                <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2026/08</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag green">اطفال</span>
+            <img src="images/BRIFIX-50-LB.jpg" alt="">
+        </div>
+        <div class="content">
+            <h3>ادوية اطفال</h3>
+            <div class="info">
+                <span>📍 طنطا</span>
+                <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2026/11</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag teal">تنفسي</span>
+            <img src="images/medicine-4.jpg" alt="">
+        </div>
+        <div class="content">
+            <h3>أدوية الجهاز التنفسي</h3>
+            <div class="info">
+                <span>📍 الجيزة</span>
+                <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/01</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag orange">مسكنات</span>
+            <img src="images/medicine-5.jpg" alt="">
+        </div>
+        <div class="content">
+            <h3>مسكنات الألم</h3>
+            <div class="info">
+                <span>📍 أسيوط</span>
+                <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2026/09</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+
+    <!-- 7 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag teal">قلب</span>
+            <img src="images/medicine-8.jpeg" alt="">
+        </div>
+        <div class="content">
+            <h3>أدوية القلب</h3>
+            <div class="info">
+                <span>📍 بنها</span>
+                <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/05</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="product-card">
+        <div class="image">
+            <span class="tag teal">سكر</span>
+            <img src="images/medicine-9.webp" alt="">
+        </div>
+        <div class="content">
+            <h3>أدوية سكر</h3>
+            <div class="info">
+                <span>📍 سويس</span>
+                <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/05</span>
+            </div>
+            <a href="request.html" class="request-btn">اطلب الآن →</a>
+
+        </div>
+    </div>
+
+</div>
+</section>
+<!-- products end -->
+
+<!-- donors start -->
+<section class="donors">
+        <span class="badge">أبطال العطاء</span>
+        <h2>أبرز المتبرعين</h2>
+        <p>شكراً لكل من ساهم في إيصال الدواء لمستحقيه</p>
+
+    <div class="donors-grid">
+
+    <div class="donor-card gold">
+        <span class="rank">1</span>
+        <div class="avatar">م</div>
+            <h3> محمود القطب </h3>
+            <span class="status gold-text">متبرع ذهبي</span>
+        <div class="info">
+            <span>⭐ 4.8</span>
+            <span class="donate">❤️ 45 تبرع</span>
+        </div>
+    </div>
+
+    <div class="donor-card silver">
+        <span class="rank">2</span>
+        <div class="avatar">ع</div>
+            <h3> عبدالرحمن سنبل </h3>
+            <span class="status silver-text">متبرع فضي</span>
+        <div class="info">
+            <span>⭐ 4.7</span>
+            <span class="donate">❤️ 38 تبرع</span>
+        </div>
+    </div>
+
+    <div class="donor-card bronze">
+        <span class="rank">3</span>
+        <div class="avatar">م</div>
+            <h3> محمد فتحى </h3>
+            <span class="status bronze-text">متبرع برونزي</span>
+        <div class="info">
+            <span>⭐ 5.0</span>
+            <span class="donate">❤️ 32 تبرع</span>
+        </div>
+    </div>
+
+    <div class="donor-card">
+        <div class="avatar">أ</div>
+        <h3> ابراهيم السعيد </h3>
+        <span class="status green-text">متبرع نشط</span>
+        <div class="info">
+            <span>⭐ 4.8</span>
+            <span class="donate">❤️ 20 تبرع</span>
+        </div>
+    </div>
+
+    <div class="donor-card">
+        <div class="avatar">ت</div>
+        <h3> تسنيم نبيل </h3>
+            <span class="status orange-text">متبرعة نشطة</span>
+        <div class="info">
+            <span>⭐ 4.5</span>
+            <span class="donate">❤️ 25 تبرع</span>
+        </div>
+    </div>
+
+    <div class="donor-card">
+        <div class="avatar">ن</div>
+        <h3>شهد هشام</h3>
+            <span class="status orange-text">متبرعة نشطة</span>
+        <div class="info">
+            <span>⭐ 5.0</span>
+            <span class="donate">❤️ 28 تبرع</span>
+        </div>
+    </div>
+
+    </div>
+</section>
+<!-- donors end -->
+
+<!-- cta start -->
+<section class="cta">
+        <div class="overlay"></div>
+
+    <div class="cta-content">
+        <h2>جاهز للمساهمة؟</h2>
+        <p>انضم إلينا اليوم وكن جزءاً من مجتمع العطاء</p>
+
+    <div class="cta-buttons">
+        <a href="request.html" class="btn outline">اطلب دواء</a>
+        <a href="donate.html" class="btn solid">تبرع الآن</a>
+    </div>
+    </div>
+
+<!-- Decorative circles -->
+    <span class="circle left"></span>
+    <span class="circle right"></span>
+</section>
+<!-- cta end -->
+
+
+
+
+<!-- footer start -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+    <!-- Right Column -->
+    <div class="footer-brand">
+    <div class="brand-head">
+        <span class="brand-icon">❤</span>
+        <h3>دواء الخير</h3>
+        <h4>منصة التبرعات الدوائية</h4>
+    </div>
+    <p>
+        منصة خيرية غير ربحية تسعى لتوفير الأدوية لمن يحتاجها،
+        معًا نصنع الفرق ونساهم في بناء مجتمع صحي.
+    </p>
+
+    <div class="social-links">
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    </div>
+
+    <!-- Center Column -->
+        <div class="footer-links">
+            <h4>روابط سريعة</h4>
+        <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">من نحن</a></li>
+                <li><a href="#">تبرع الآن</a></li>
+                <li><a href="#">اطلب الدواء</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+            </ul>
+        </div>
+
+    <!-- Left Column -->
+        <div class="footer-contact">
+            <h4>تواصل معنا</h4>
+
+        <div class="contact-item">
+            <span><i class="fa-solid fa-phone"></i></span>
+            <p>+20 100 123 4567</p>
+        </div>
+
+        <div class="contact-item">
+            <span><i class="fa-regular fa-envelope"></i></span>
+            <p>info@dawaa-alkhayr.org</p>
+        </div>
+
+        <div class="contact-item">
+            <span><i class="fa-solid fa-map-pin"></i></span>
+            <p>القاهره, مصر</p>
+        </div>
+    </div>
+
+    </div>
+
+    <div class="footer-bottom">
+            <p>© 2025 دواء الخير. جميع الحقوق محفوظة.</p>
+        <div class="footer-policy">
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">الشروط والأحكام</a>
+        </div>
+    </div>
+</footer>
+<!-- footer end -->
+
+
+
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

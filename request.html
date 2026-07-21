@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="اطلب دواء, طلب دواء, منصة خيرية, مصر">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="اطلب دواء - دوائي">
+    <meta property="og:description" content="ابحث عن الأدوية المتاحة واطلب ما تحتاجه">
+    <title>اطلب دواء - دوائي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/icons.icon" type="image/x-icon">
+
+    <!-- font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- navbar start -->
+<header class="navbar">
+    <div class="logo">
+        <span class="heart">♡</span>
+        <span>دواء الخير</span>
+    </div>
+
+    <!-- Hamburger Icon -->
+    <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+        <li><a href="about.html" class="nav-item">من نحن</a></li>
+        <li><a href="donate.html" class="nav-item">تبرع بدواء</a></li>
+        <li><a href="request.html" class="nav-item">اطلب دواء</a></li>
+        <li>
+            <a href="order.html" class="nav-item" title="سلة الطلبات">
+                <i class="fas fa-shopping-cart" style="margin-left:8px;"></i>
+                السلة
+                <span class="cart-badge" id="cartCount" style="display:none;background:#ff4757;color:white;border-radius:50%;padding:0 6px;font-size:12px;font-weight:600;min-width:20px;">0</span>
+            </a>
+        </li>
+        <li><a href="contact.html" class="nav-item">تواصل معنا</a></li>
+    </ul>
+
+
+    <a href="login.html" class="login-btn">تسجيل الدخول</a>
+    <button class="logout-btn" id="logoutBtn" onclick="logout()" style="display:none;" title="تسجيل الخروج"><i class="fas fa-sign-out-alt"></i></button>
+</header>
+<!-- navbar end -->
+
+<!-- request start -->
+<section class="search-section">
+    <span class="badge">اطلب دواء</span>
+    <h1>ابحث عن دوائك</h1>
+    <p>تصفح الأدوية المتاحة للتبرع واختر ما تحتاجه</p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن دواء أو موقع...">
+        <button onclick="searchMedicine()">بحث</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" onclick="filterCategory('all', event)">الكل</button>
+        <button class="filter" onclick="filterCategory('general', event)">عام</button>
+        <button class="filter" onclick="filterCategory('emergency', event)">إسعافات</button>
+        <button class="filter" onclick="filterCategory('vitamins', event)">فيتامينات</button>
+        <button class="filter" onclick="filterCategory('diabetes', event)">سكري</button>
+        <button class="filter" onclick="filterCategory('heart', event)">قلب</button>
+        <button class="filter" onclick="filterCategory('pain', event)">مسكنات</button>
+    </div>
+
+    <div class="results-bar">
+        <span class="results-count">
+            عرض <strong id="count">9</strong> نتيجة
+        </span>
+    </div>
+</section>
+
+<!-- products start -->
+<section class="products">
+    <div class="products-grid" id="products-grid">
+
+        <!-- 1 -->
+        <div class="product-card" data-category="vitamins" data-name=" فيتامينات " data-id="1">
+            <div class="image">
+                <span class="tag green">فيتامينات</span>
+                <img src="images/b complex.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3> (B-Complex) فيتامينات ب المركب </h3>
+                <div class="info">
+                    <span>📍 المنصورة</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/9</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+
+        <div class="product-card" data-category="vitamins" data-name=" فيتامينات " data-id="1">
+            <div class="image">
+                <span class="tag green">فيتامينات</span>
+                <img src="images/vaitamin d.webp" alt="">
+            </div>
+            <div class="content">
+                <h3> (D) فيتامين د </h3>
+                <div class="info">
+                    <span>📍 المنصورة</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/12</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+        <!-- 1 -->
+
+
+        <!-- 2 -->
+        <div class="product-card" data-category="emergency" data-name="مستلزمات إسعافات أولية" data-id="2">
+            <div class="image">
+                <span class="tag teal">إسعافات</span>
+                <img src="images/cetirizine.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3>  سيتريزين - Cetirizine </h3>
+                <div class="info">
+                    <span>📍 الإسكندرية</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/03</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="emergency" data-name="مستلزمات إسعافات أولية" data-id="2">
+            <div class="image">
+                <span class="tag teal">إسعافات</span>
+                <img src="images/fucidin.jpeg" alt="">
+            </div>
+            <div class="content">
+                <h3>فيوسيدين (Fucidin)</h3>
+                <div class="info">
+                    <span>📍 الإسكندرية</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/04</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="emergency" data-name="مستلزمات إسعافات أولية" data-id="2">
+            <div class="image">
+                <span class="tag teal">إسعافات</span>
+                <img src="images/maalox.webp" alt="">
+            </div>
+            <div class="content">
+                <h3>شراب Maalox</h3>
+                <div class="info">
+                    <span>📍 الإسكندرية</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/03</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+        <!-- 2 -->
+
+
+        <!-- 3 -->
+        <div class="product-card" data-category="general" data-name="أدوية متنوعة" data-id="3">
+            <div class="image">
+                <span class="tag orange">عام</span>
+                <img src="images/medicine-1.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3>أدوية متنوعة</h3>
+                <div class="info">
+                    <span>📍 القاهرة</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2026/08</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="product-card" data-category="general" data-name=" ادوية اطفال " data-id="4">
+            <div class="image">
+                <span class="tag green">اطفال</span>
+                <img src="images/BRIFIX-50-LB.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3> بريفيكس - Brifix 50LB </h3>
+                <div class="info">
+                    <span>📍 طنطا</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2026/11</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="product-card" data-category="general" data-name="أدوية الجهاز التنفسي" data-id="5">
+            <div class="image">
+                <span class="tag teal">تنفسي</span>
+                <img src="images/salib.png" alt="">
+            </div>
+            <div class="content">
+                <h3> سالبوتامول</h3>
+                <div class="info">
+                    <span>📍 الجيزة</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/01</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+         <!-- 6 -->
+         <div class="product-card" data-category="general" data-name="أدوية جلدية" data-id="7">
+            <div class="image">
+                <span class="tag green">جلدية</span>
+                <img src="images/fucicort.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3>فيوسكورت</h3>
+                <div class="info">
+                    <span>📍 الزقازيق</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2028/10</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="product-card" data-category="pain" data-name="مسكنات الألم" data-id="6">
+            <div class="image">
+                <span class="tag orange">مسكنات</span>
+                <img src="images/panadol.webp" alt="">
+            </div>
+            <div class="content">
+                <h3>بانادول</h3>
+                <div class="info">
+                    <span>📍 أسيوط</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2028/09</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="pain" data-name="مسكنات الألم" data-id="6">
+            <div class="image">
+                <span class="tag orange">مسكنات</span>
+                <img src="images/diclofenac.webp" alt="">
+            </div>
+            <div class="content">
+                <h3>ديكلوفيناك</h3>
+                <div class="info">
+                    <span>📍 أسيوط</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/09</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="pain" data-name="مسكنات الألم" data-id="6">
+            <div class="image">
+                <span class="tag orange">مسكنات</span>
+                <img src="images/ibuprofen.webp" alt="">
+            </div>
+            <div class="content">
+                <h3>إيبوبروفين</h3>
+                <div class="info">
+                    <span>📍 أسيوط</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2028/10</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <!-- 7 -->
+
+        <!-- 8 -->
+        <div class="product-card" data-category="heart" data-name="أدوية القلب" data-id="8">
+            <div class="image">
+                <span class="tag teal">قلب</span>
+                <img src="images/beta.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3>حاصرات بيتا (Beta-blockers)</h3>
+                <div class="info">
+                    <span>📍 بنها</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2028/05</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="heart" data-name="أدوية القلب" data-id="8">
+            <div class="image">
+                <span class="tag teal">قلب</span>
+                <img src="images/ace.jpg" alt="">
+            </div>
+            <div class="content">
+                <h3>مثبطات الإنزيم  (ACE inhibitors) </h3>
+                <div class="info">
+                    <span>📍 بنها</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/05</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+        <!-- 8 -->
+
+        <!-- 9 -->
+        <div class="product-card" data-category="diabetes" data-name="أدوية سكر" data-id="9">
+            <div class="image">
+                <span class="tag teal">سكر</span>
+                <img src="images/reva.webp" alt="">
+            </div>
+            <div class="content">
+                <h3>ريباغلينيد</h3>
+                <div class="info">
+                    <span>📍 سويس</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/05</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="diabetes" data-name="أدوية سكر" data-id="9">
+            <div class="image">
+                <span class="tag teal">سكر</span>
+                <img src="images/insulin.jfif" alt="">
+            </div>
+            <div class="content">
+                <h3>الأنسولين </h3>
+                <div class="info">
+                    <span>📍 سويس</span>
+                    <span><i class="fa-solid fa-calendar" style="color: #1fb58a;"></i> صالح حتى 2027/08</span>
+                </div>
+                <button onclick="addToCart(this)">اطلب الآن →</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 9 -->
+
+    <div class="show-all-container" id="showAllContainer">
+        <button class="show-all-btn" id="showAllBtn" onclick="toggleShowAll()">إظهار الكل ↓</button>
+    </div>
+</section>
+<!-- request end -->
+
+<!-- footer start -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="brand-head">
+                <span class="brand-icon">❤</span>
+                <h3>دواء الخير</h3>
+                <h4>منصة التبرعات الدوائية</h4>
+            </div>
+            <p>منصة خيرية غير ربحية تسعى لتوفير الأدوية لمن يحتاجها، معًا نصنع الفرق.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h4>روابط سريعة</h4>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="donate.html">تبرع الآن</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h4>تواصل معنا</h4>
+            <div class="contact-item">
+                <span><i class="fa-solid fa-phone"></i></span>
+                <p>+20 100 123 4567</p>
+            </div>
+            <div class="contact-item">
+                <span><i class="fa-regular fa-envelope"></i></span>
+                <p>info@dawaa-alkhayr.org</p>
+            </div>
+            <div class="contact-item">
+                <span><i class="fa-solid fa-map-pin"></i></span>
+                <p>القاهرة, مصر</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 دواء الخير. جميع الحقوق محفوظة.</p>
+        <div class="footer-policy">
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">الشروط والأحكام</a>
+        </div>
+    </div>
+</footer>
+<!-- footer end -->
+
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

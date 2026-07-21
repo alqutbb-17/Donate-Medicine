@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تأكيد طلبك من منصة دوائي">
+    <meta name="keywords" content="طلبات, سلة الطلبات, دوائي">
+    <meta name="robots" content="noindex, follow">
+    <title>تأكيد الطلب - دوائي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/icons.icon" type="image/x-icon">
+
+    <!-- font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- navbar start -->
+<header class="navbar">
+    <div class="logo">
+        <span class="heart">♡</span>
+        <span>دواء الخير</span>
+    </div>
+
+    <!-- Hamburger Icon -->
+    <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+        <li><a href="about.html" class="nav-item">من نحن</a></li>
+        <li><a href="donate.html" class="nav-item">تبرع بدواء</a></li>
+        <li><a href="request.html" class="nav-item">اطلب دواء</a></li>
+        <li><a href="contact.html" class="nav-item">تواصل معنا</a></li>
+    </ul>
+
+    <a href="login.html" class="login-btn">تسجيل الدخول</a>
+</header>
+<!-- navbar end -->
+
+<!-- order start -->
+<section class="order-page">
+    <h2>تأكيد الطلب</h2>
+<p style="text-align:center; color:#666; margin-bottom:30px;">الأدوية المختارة</p>
+
+    <div id="cartSection">
+        <h3 style="margin-bottom:20px;">سلة الطلب الحالية</h3>
+        <div class="order-grid" id="cartItems">
+            <!-- سلة الطلب -->
+        </div>
+        <div style="text-align:center; margin:30px 0;">
+            <button id="checkoutBtn" class="btn" style="background:#1fb58a;color:white;padding:12px 30px;border:none;border-radius:25px;font-size:16px;cursor:pointer;margin:0 10px;">تأكيد الطلب</button>
+            <button onclick="clearCart()" class="btn" style="background:#ff4757;color:white;padding:12px 30px;border:none;border-radius:25px;font-size:16px;cursor:pointer;">حذف الكل</button>
+        </div>
+    </div>
+
+    <div id="pastOrdersSection" style="margin-top:50px;">
+        <h3>الطلبات السابقة</h3>
+        <div class="order-grid" id="orderGrid">
+        </div>
+    </div>
+
+    <div id="emptyCart" style="display:none; text-align:center; padding:40px;">
+        <p style="color:#666; font-size:18px;">لا يوجد طلبات بعد</p>
+        <a href="request.html" class="btn" style="display:inline-block; margin-top:20px; background:#1fb58a; color:#fff; padding:12px 30px; border-radius:25px; text-decoration:none;">تصفح الأدوية المتاحة</a>
+    </div>
+
+    <button class="clear" id="clearBtn" onclick="clearCart()" style="display:none;">حذف الكل</button>
+</section>
+<!-- order end -->
+
+<!-- footer start -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="brand-head">
+                <span class="brand-icon">❤</span>
+                <h3>دواء الخير</h3>
+                <h4>منصة التبرعات الدوائية</h4>
+            </div>
+            <p>منصة خيرية غير ربحية تسعى لتوفير الأدوية لمن يحتاجها، معًا نصنع الفرق.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h4>روابط سريعة</h4>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="donate.html">تبرع الآن</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h4>تواصل معنا</h4>
+            <div class="contact-item">
+                <span><i class="fa-solid fa-phone"></i></span>
+                <p>+20 100 123 4567</p>
+            </div>
+            <div class="contact-item">
+                <span><i class="fa-regular fa-envelope"></i></span>
+                <p>info@dawaa-alkhayr.org</p>
+            </div>
+            <div class="contact-item">
+                <span><i class="fa-solid fa-map-pin"></i></span>
+                <p>القاهرة, مصر</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 دواء الخير. جميع الحقوق محفوظة.</p>
+        <div class="footer-policy">
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">الشروط والأحكام</a>
+        </div>
+    </div>
+</footer>
+<!-- footer end -->
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/script.js"></script>
+<script src="js/order.js"></script>
+
+
+</body>
+</html>

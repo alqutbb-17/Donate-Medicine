@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أدويتي - تم قبولها</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" href="images/icons.icon" type="image/x-icon" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .my-donations-page{padding:40px 5%;}
+    .my-donations-header{max-width:1100px;margin:0 auto 25px;}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 25px;justify-content:center;}
+    .tab-btn{background:#edf3f1;border:none;padding:12px 22px;border-radius:999px;cursor:pointer;font-weight:700;color:#2d5a4c;transition:.2s;}
+    .tab-btn.active{background:#1fb58a;color:#fff;}
+    .donations-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;}
+    .donation-card{background:#fff;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.05);overflow:hidden;}
+    .donation-card .top{display:flex;gap:15px;align-items:center;padding:18px;border-bottom:1px solid #f1f1f1;}
+    .donation-badge{background:#e8faf4;color:#1f6f4a;padding:6px 12px;border-radius:999px;font-weight:800;white-space:nowrap;}
+    .donation-card .body{padding:18px;}
+    .donation-card h3{font-size:18px;color:#0e3a36;margin-bottom:10px;}
+    .row-item{display:flex;justify-content:space-between;color:#6c8f88;font-size:13px;margin:6px 0;gap:10px;}
+    .row-item strong{color:#0e3a36;}
+    .empty-state{max-width:1100px;margin:30px auto 0;text-align:center;color:#6c8f88;background:#fff;border-radius:18px;padding:35px;box-shadow:0 10px 25px rgba(0,0,0,.04);}
+    .pill{display:inline-block;background:#f1f6f4;color:#2d5a4c;padding:6px 12px;border-radius:999px;font-weight:800;margin-top:10px;}
+  </style>
+</head>
+<body>
+  <div class="my-donations-page">
+    <div class="my-donations-header">
+      <h1 style="text-align:center;color:#0e3a36;font-size:40px;font-weight:900;">أدويتي التي تم قبولها</h1>
+
+      <p style="text-align:center;color:#6b7c78;margin-top:10px;">اعرض التبرعات التي تم قبولها حسب بياناتك.</p>
+
+      <!-- Search (Autocomplete) -->
+      <div class="donation-search" style="max-width:650px;margin:0 auto 20px;position:relative;">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input id="donationSearchInput" type="text" dir="rtl" autocomplete="off" placeholder="ابحث باسم الدواء..." style="flex:1; padding:12px 14px; border:1px solid #e6eeeb; border-radius:14px; outline:none; background:#fff; font-family:'Cairo',sans-serif;" />
+          <button id="donationSearchClear" type="button" title="مسح" style="border:none;background:#edf3f1;color:#2d5a4c;width:44px;height:44px;border-radius:14px;cursor:pointer;font-weight:900;display:none;">×</button>
+        </div>
+        <div id="donationSuggestions" style="display:none; position:absolute; top:56px; right:0; left:0; background:#fff; border:1px solid #e6eeeb; border-radius:14px; box-shadow:0 10px 25px rgba(0,0,0,.06); max-height:240px; overflow:auto; z-index:50;">
+          <div id="donationSuggestionsInner" style="padding:8px;"></div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="accepted" role="tab">
+          <i class="fas fa-check-circle" style="margin-left:8px;"></i>
+          مقبولة
+        </button>
+        <button class="tab-btn" data-tab="all" role="tab">
+          <i class="fas fa-box" style="margin-left:8px;"></i>
+          الكل
+        </button>
+      </div>
+
+
+      <div id="emptyAccepted" class="empty-state" style="display:none;">
+        <div class="pill">لا توجد تبرعات مقبولة حتى الآن</div>
+        <p style="margin-top:12px;">جرّب تبرعك من صفحة “اطلب/تبرع” من هنا.</p>
+        <a href="tabs_donation.html" class="btn" style="background:#1fb58a;color:#fff;display:inline-block;margin-top:15px;">إعادة المحاولة</a>
+      </div>
+
+      <div id="emptyAll" class="empty-state" style="display:none;">
+        <div class="pill">لا توجد تبرعات بعد</div>
+        <p style="margin-top:12px;">جرّب تبرعك من صفحة “تبرع بدواء”.</p>
+        <a href="donate.html" class="btn" style="background:#1fb58a;color:#fff;display:inline-block;margin-top:15px;">تبرع الآن</a>
+      </div>
+
+      <div class="donations-grid" id="donationsGrid"></div>
+
+      <script>
+
+            function deleteDonationLocal(id){
+          try{
+            const list = JSON.parse(localStorage.getItem('mockDonations') || '[]');
+            const filtered = list.filter(d => String(d.id) !== String(id));
+            localStorage.setItem('mockDonations', JSON.stringify(filtered));
+            render();
+          }catch(e){
+            console.error(e);
+            alert('تعذر الحذف');
+          }
+        }
+
+        function confirmAndDelete(id){
+          if(!id) return;
+          const ok = confirm('هل أنت متأكد من حذف هذا التبرع؟');
+          if(ok) deleteDonationLocal(id);
+        }
+      </script>
+
+      <script>
+        // Donation page - Search + Autocomplete
+        const EXTRA_MEDICINES = [
+          'باراسيتامول', 'بروفين', 'ديكلوفيناك', 'ايبوبروفين', 'بانادول',
+          'سيتريزين', 'فيوسيدين', 'سالبوتامول', 'بريفيكس', 'فيوسكورت',
+          'إسعافات أولية', 'مالوكس', 'بيتا بلوكر', 'الأنسولين', 'ريباغلينيد',
+          'فيتامين د', 'فيتامينات ب المركب'
+        ];
+
+        function normalizeArabic(str){
+          return (str || '')
+            .toString()
+            .trim()
+            .replace(/إ/g,'ا')
+            .replace(/أ/g,'ا')
+            .replace(/آ/g,'ا')
+            .replace(/ى/g,'ي')
+            .replace(/ؤ/g,'و')
+            .replace(/ئ/g,'ي')
+            .toLowerCase();
+        }
+
+        function getMedicineNameFromDonation(d){
+          return (d?.medicineName || d?.medicine || '').toString().trim();
+        }
+
+        function getAllMedicineSuggestions(){
+          const fromLocal = [];
+          try{
+            const list = JSON.parse(localStorage.getItem('mockDonations') || '[]');
+            list.forEach(d => {
+              const name = getMedicineNameFromDonation(d);
+              if(name) fromLocal.push(name);
+            });
+          }catch(e){}
+
+          const merged = [...fromLocal, ...EXTRA_MEDICINES];
+          const uniq = Array.from(new Set(merged.map(s => (s || '').toString().trim()).filter(Boolean)));
+          // Sort for nicer UX
+          uniq.sort((a,b) => normalizeArabic(a).localeCompare(normalizeArabic(b),'ar'));
+          return uniq;
+        }
+
+        function getSearchState(){
+          const input = document.getElementById('donationSearchInput');
+          return (input?.value || '').toString().trim();
+        }
+
+        function setSuggestionsVisible(visible){
+          const box = document.getElementById('donationSuggestions');
+          if(!box) return;
+          box.style.display = visible ? 'block' : 'none';
+        }
+
+        function renderSuggestions(items){
+          const inner = document.getElementById('donationSuggestionsInner');
+          if(!inner) return;
+          if(!items || items.length === 0){
+            inner.innerHTML = '<div style="padding:10px;color:#6c8f88;font-weight:700;">لا توجد اقتراحات</div>';
+            return;
+          }
+
+          inner.innerHTML = items.map(name => `
+            <div
+              class="suggestion-item"
+              style="padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:10px;"
+              data-value="${name.replace(/"/g,'"')}"
+              onmouseover="this.style.background='#f1f6f4'"
+              onmouseout="this.style.background='transparent'"
+            >
+              <span style="font-weight:800;color:#0e3a36;">${name}</span>
+            </div>
+          `).join('');
+
+          // Attach click handlers (via event delegation)
+          inner.querySelectorAll('.suggestion-item').forEach(el => {
+            el.addEventListener('click', () => {
+              const val = el.dataset.value;
+              const input = document.getElementById('donationSearchInput');
+              if(input){ input.value = val || ''; }
+              const clearBtn = document.getElementById('donationSearchClear');
+              if(clearBtn){ clearBtn.style.display = (val && val.toString().trim() !== '') ? 'block' : 'none'; }
+              setSuggestionsVisible(false);
+              render();
+            });
+          });
+        }
+
+        function setupDonationSearch(){
+          const input = document.getElementById('donationSearchInput');
+          const clearBtn = document.getElementById('donationSearchClear');
+          if(!input) return;
+
+          const allSuggestions = getAllMedicineSuggestions();
+
+          function applyFilterWithSearch(){
+            // render() will read search value
+            render();
+          }
+
+          input.addEventListener('input', () => {
+            const val = input.value.toString().trim();
+            if(clearBtn){ clearBtn.style.display = val ? 'block' : 'none'; }
+
+            if(!val){
+              setSuggestionsVisible(false);
+              render();
+              return;
+            }
+
+            const nVal = normalizeArabic(val);
+            const filtered = allSuggestions
+              .filter(s => normalizeArabic(s).includes(nVal))
+              .slice(0, 8);
+
+            renderSuggestions(filtered);
+            setSuggestionsVisible(true);
+          });
+
+          clearBtn?.addEventListener('click', () => {
+            input.value = '';
+            clearBtn.style.display = 'none';
+            setSuggestionsVisible(false);
+            render();
+          });
+
+          // Close suggestions when clicking outside
+          document.addEventListener('click', (e) => {
+            const box = document.getElementById('donationSuggestions');
+            if(!box) return;
+            const target = e.target;
+            const isInside = box.contains(target) || input.contains(target);
+            if(!isInside){
+              setSuggestionsVisible(false);
+            }
+          });
+
+          // Prevent form-like behavior
+          input.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape'){
+              setSuggestionsVisible(false);
+              input.blur();
+            }
+          });
+        }
+      </script>
+
+
+
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    
+    function getDonationsFromLocal(){
+      try{
+        return JSON.parse(localStorage.getItem('mockDonations') || '[]');
+      }catch(e){return [];}
+    }
+
+    function formatCity(val){
+      return val || 'غير محدد';
+    }
+
+    function cardTemplate(d){
+      const statusLabel = (d.status || '').toString().toLowerCase();
+      const isAccepted = statusLabel === 'accepted' || statusLabel === 'مقبول' || statusLabel === 'تم قبول' || statusLabel === 'قبول';
+      const badgeText = isAccepted ? 'مقبولة ✅' : 'قيد المراجعة ⏳';
+
+      const donationId = d.id ?? d.donationId ?? d._id ?? '';
+
+      return `
+        <div class="donation-card">
+          <div class="top">
+            <span class="donation-badge">${badgeText}</span>
+          </div>
+          <div class="body">
+            <h3>${d.medicineName || d.medicine || 'دواء غير معروف'}</h3>
+
+            <div class="row-item"><span>الكمية</span><strong>${d.quantity ?? d.qty ?? '-'}</strong></div>
+            <div class="row-item"><span>تاريخ الصلاحية</span><strong>${d.expiryDate || d.expiry || '-'}</strong></div>
+            <div class="row-item"><span>المحافظة</span><strong>${formatCity(d.city)}</strong></div>
+            <div class="row-item"><span>تاريخ الإرسال</span><strong>${d.date ? new Date(d.date).toLocaleDateString('ar-EG') : '-'}</strong></div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+              <button
+                type="button"
+                onclick="confirmAndDelete('${donationId}')"
+                style="background:#ff4757;color:#fff;border:none;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:800;display:${donationId ? 'inline-block' : 'none'};"
+              >
+                <i class="fas fa-trash" style="margin-left:6px;"></i>
+                حذف
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+
+    function render(){
+      const tab = document.querySelector('.tab-btn.active')?.dataset.tab || 'accepted';
+      const grid = document.getElementById('donationsGrid');
+      if(!grid) return;
+
+      const query = document.getElementById('donationSearchInput')?.value?.toString()?.trim() || '';
+      const qNorm = normalizeArabic(query);
+
+      let donations = [];
+      donations = donations.concat(getDonationsFromLocal());
+
+      
+      if (typeof DonationsAPI !== 'undefined' && DonationsAPI.getMyDonations) {
+       
+      }
+
+      let list = donations;
+      if(tab === 'accepted'){
+        list = donations.filter(d => {
+          const st = (d.status || '').toString().toLowerCase();
+          return st === 'accepted' || st === 'تم قبول' || st === 'مقبول' || st === 'تم قبول الطلب';
+        });
+      }
+
+      // Filter by search
+      if(qNorm){
+        list = list.filter(d => {
+          const name = getMedicineNameFromDonation(d);
+          return normalizeArabic(name).includes(qNorm);
+        });
+      }
+
+      // Minimum expiry date filter (prevent showing invalid low expiry)
+      // 1/1/2027 = 2027-01-01
+      const MIN_EXPIRY_ISO = '2027-01-01';
+      list = list.filter(d => {
+        const raw = (d?.expiryDate || d?.expiry || '').toString().trim();
+        // if backend already stores ISO date (YYYY-MM-DD) compare lexicographically
+        if(!raw) return false;
+        return raw >= MIN_EXPIRY_ISO;
+      });
+
+      if(list.length === 0){
+        // If searching, show accepted/all empty based on tab
+        document.getElementById('emptyAccepted').style.display = tab==='accepted' ? 'block' : 'none';
+        document.getElementById('emptyAll').style.display = tab==='all' ? 'block' : 'none';
+        grid.innerHTML = '';
+        return;
+      }
+
+      document.getElementById('emptyAccepted').style.display = 'none';
+      document.getElementById('emptyAll').style.display = 'none';
+      grid.innerHTML = list.map(cardTemplate).join('');
+    }
+
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      });
+    });
+
+    window.addEventListener('load', () => {
+      setupDonationSearch();
+      render();
+    });
+
+  </script>
+</body>
+</html>
+

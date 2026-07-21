@@ -1,0 +1,135 @@
+
+/* Container */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 2px solid rgba(72, 187, 120, 0.3);
+  position: relative;
+  isolation: isolate;
+}
+
+.social-icons::before {
+  content: 'أو تسجيل بـ';
+  position: absolute;
+  top: -18px;
+  right: 50%;
+  transform: translateX(50%);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 10px 28px;
+  border-radius: 50px;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border: 1px solid rgba(72,187,120,0.3);
+  font-family: 'Cairo', sans-serif;
+}
+
+.social-icon.google {
+  position: relative;
+  width: 260px;
+  height: 58px;
+  background: linear-gradient(135deg, 
+    #ffffff 0%, 
+    #f1f3f4 50%, 
+    #e8eaed 100%) !important;
+  border: 2px solid #16806a;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #16806a !important;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 
+    0 8px 25px rgba(66,133,244,0.25),
+    0 4px 12px rgba(0,0,0,0.1),
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    0 0 0 1px rgba(255,255,255,0.6);
+  overflow: hidden;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  letter-spacing: 0.3px;
+  text-shadow: none;
+  backdrop-filter: blur(20px);
+}
+
+.social-icon.google::after {
+  content: 'Google';
+  margin-left: 16px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #16806a !important;
+  z-index: 3;
+  letter-spacing: 0.5px;
+}
+
+.social-icon.google:hover {
+  background: linear-gradient(135deg, 
+    #4285f4 0%, 
+    #34a853 50%, 
+    #fbbc04 100%) !important;
+  border-color: #1a73e8;
+  color: white !important;
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 
+    0 20px 40px rgba(66,133,244,0.5),
+    0 10px 25px rgba(52,168,83,0.4),
+    0 0 0 1px rgba(255,255,255,0.9),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.social-icon.google:hover::before {
+  transform: scale(1.1);
+}
+
+.social-icon.google:hover::after {
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.social-icon.google:active {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 16px rgba(66,133,244,0.3),
+    0 2px 8px rgba(0,0,0,0.2);
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.social-icon.google {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .social-icon.google {
+    width: 100%;
+    max-width: 320px;
+    height: 56px;
+  }
+  
+  .social-icon.google::before {
+    left: 24px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@supports (backdrop-filter: blur(20px)) {
+  .social-icon.google {
+    backdrop-filter: blur(20px) brightness(1.05);
+  }
+  
+  .social-icon.google:hover {
+    backdrop-filter: blur(20px) brightness(1.1);
+  }
+}

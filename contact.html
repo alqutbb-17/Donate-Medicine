@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تواصل مع منصة دوائي - نحن هنا لمساعدتك">
+    <meta name="keywords" content="تواصل معنا, اتصال, استفسار, منصة خيرية, مصر">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="تواصل معنا - دوائي">
+    <meta property="og:description" content="لديك سؤال أو استفسار؟ فريقنا جاهز للرد عليك">
+    <title>تواصل معنا - دوائي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/icons.icon" type="image/x-icon">
+
+    <!-- font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- main five start -->
+
+<!-- navbar start -->
+<header class="navbar">
+    <div class="logo">
+        <span class="heart">♡</span>
+        <span>دواء الخير</span>
+    </div>
+
+    <!-- Hamburger Icon -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+
+    <ul class="nav-links">
+        <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+        <li><a href="about.html" class="nav-item">من نحن</a></li>
+        <li><a href="donate.html" class="nav-item">تبرع بدواء</a></li>
+        <li><a href="request.html" class="nav-item">اطلب دواء</a></li>
+        <li><a href="contact.html" class="nav-item">تواصل معنا</a></li>
+    </ul>
+
+    <a href="login.html" class="login-btn">تسجيل الدخول</a>
+<button class="logout-btn" id="logoutBtn" onclick="logout()" style="display:none;" title="تسجيل الخروج"><i class="fas fa-sign-out-alt"></i></button>
+</header>
+<!-- navbar end -->
+
+<!-- contact start -->
+<section class="contact-hero">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <span class="badge">تواصل معنا</span>
+        <h1>نحن هنا لمساعدتك</h1>
+        <p>لديك سؤال أو استفسار؟ فريقنا جاهز للرد عليك</p>
+    </div>
+</section>
+<!-- contact end -->
+
+<!-- contact-form start -->
+<div class="contact-section">
+    <div class="contact-info">
+        <div class="info-card">
+            <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+            <div class="info-text">
+                <h4>اتصل بنا</h4>
+                <p dir="ltr">+20 123 456 7890</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+            <div class="info-text">
+                <h4>راسلنا</h4>
+                <p>info@dawaa.com</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-text">
+                <h4>زورنا</h4>
+                <p>القاهرة، مصر</p>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <div class="icon-circle"><i class="fas fa-clock"></i></div>
+            <div class="info-text">
+                <h4>ساعات العمل</h4>
+                <p>السبت - الخميس: 9ص - 5م</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-form-container">
+        <div class="form-header">
+            <div class="header-icon"><i class="fas fa-comment-dots"></i></div>
+            <div class="header-text">
+                <h3>أرسل لنا رسالة</h3>
+                <p>سوف نرد عليك في أقرب وقت</p>
+            </div>
+        </div>
+
+        <form id="contactForm">
+            <div class="form-row">
+                <div class="input-group">
+                    <label>الاسم</label>
+                    <input type="text" placeholder="اسمك بالكامل" required>
+                </div>
+                <div class="input-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>رقم الهاتف</label>
+                <input type="text" placeholder="+20 xxx xxx xxxx">
+            </div>
+
+            <div class="input-group">
+                <label>الموضوع</label>
+                <select>
+                    <option>اختر الموضوع</option>
+                    <option>استفسار عن تبرع</option>
+                    <option>استفسار عن طلب دواء</option>
+                    <option>شراكة</option>
+                    <option>أخرى</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>الرسالة</label>
+                <textarea rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+
+            <button type="submit" class="send-btn">
+                إرسال الرسالة <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</div>
+<!-- contact-form end -->
+<!-- main five end -->
+
+
+
+
+<!-- footer start -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+    <!-- Right Column -->
+    <div class="footer-brand">
+    <div class="brand-head">
+        <span class="brand-icon">❤</span>
+        <h3>دواء الخير</h3>
+        <h4>منصة التبرعات الدوائية</h4>
+    </div>
+    <p>
+        منصة خيرية غير ربحية تسعى لتوفير الأدوية لمن يحتاجها،
+        معًا نصنع الفرق ونساهم في بناء مجتمع صحي.
+    </p>
+
+    <div class="social-links">
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    </div>
+
+    <!-- Center Column -->
+        <div class="footer-links">
+            <h4>روابط سريعة</h4>
+        <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">من نحن</a></li>
+                <li><a href="#">تبرع الآن</a></li>
+                <li><a href="#">اطلب الدواء</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+            </ul>
+        </div>
+
+    <!-- Left Column -->
+        <div class="footer-contact">
+            <h4>تواصل معنا</h4>
+
+        <div class="contact-item">
+            <span><i class="fa-solid fa-phone"></i></span>
+            <p>+20 100 123 4567</p>
+        </div>
+
+        <div class="contact-item">
+            <span><i class="fa-regular fa-envelope"></i></span>
+            <p>info@dawaa-alkhayr.org</p>
+        </div>
+
+        <div class="contact-item">
+            <span><i class="fa-solid fa-map-pin"></i></span>
+            <p>القاهره, مصر</p>
+        </div>
+    </div>
+
+    </div>
+
+    <div class="footer-bottom">
+            <p>© 2025 دواء الخير. جميع الحقوق محفوظة.</p>
+        <div class="footer-policy">
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">الشروط والأحكام</a>
+        </div>
+    </div>
+</footer>
+<!-- footer end -->
+
+
+
+<script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
